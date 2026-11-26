@@ -90,14 +90,14 @@ Pruebas** con el script de la sección 13.
 | `middleware/autenticacion.js` | Verifica la sesión (6) y el rol (24). | 34 |
 | `servicios/excelMl.js` | Lee el Excel de Mercado Libre y arma las ventas con avisos y bloqueos. | 311 |
 | `servicios/procesoVentas.js` | Revisión de cada venta (53) y envío completo a SIESA (142). | 253 |
-| `servicios/siesa/documentos.js` | Arma el pedido (96) y el cliente (232) en el formato de SIESA. | 379 |
+| `servicios/siesa/documentos.js` | Arma el pedido (96) y el cliente (232) en el formato de SIESA. | 391 |
 | `servicios/siesa/layouts.js` | Estructura campo por campo de cada registro de SIESA. | 127 |
 | `servicios/siesa/plano.js` | Formato de cada campo (mayúsculas, ceros, decimales) y envoltura XML. | 106 |
 | `servicios/siesa/clienteSoap.js` | Comunicación con SIESA: importar (63) y consultas de tercero (110), ítem (128) y pedido (179). | 195 |
 | `servicios/dian.js` | Consulta del RUT en la DIAN y nombres y apellidos de la persona. | 87 |
 | `servicios/reintentosDian.js` | Reintento automático de las ventas "Esperando DIAN". | 55 |
 | `servicios/envios.js` | Guardado y consulta de los envíos (historial). | 129 |
-| `servicios/parametros.js` | **Todos los valores de Configuración** con su valor original (15-126) y la conexión SIESA (143-154). | 178 |
+| `servicios/parametros.js` | **Todos los valores de Configuración** con su valor original (15-131) y la conexión SIESA (148-159). | 183 |
 | `servicios/dane.js` | Códigos DANE de departamentos y municipios. | 226 |
 | `servicios/datos/divipola.json` | Lista oficial de los 1.122 municipios. | - |
 | `servicios/municipios.js` | Municipios agregados desde la pantalla. | 15 |
@@ -586,7 +586,7 @@ Todo en `backend/src/servicios/siesa/documentos.js`.
 
 ### 10.1 Agregar un parámetro nuevo a la pantalla de Configuración
 
-1. Agregue una línea en `backend/src/servicios/parametros.js`, dentro de `DEFINICIONES` (líneas 15-126),
+1. Agregue una línea en `backend/src/servicios/parametros.js`, dentro de `DEFINICIONES` (líneas 15-131),
    en el grupo que corresponda:
 
    ```js

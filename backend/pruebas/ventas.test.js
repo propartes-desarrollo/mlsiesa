@@ -144,6 +144,18 @@ describe('documentos', () => {
         assert.equal(proceso.vistaPrevia(v, cfgBase()).estado, 'bloqueada');
     });
 
+    test('datos adicionales del cliente (0753)', async () => {
+        const v = (await excelMl.leer(R0928))[0];
+        const cfg = cfgBase();
+        cfg.tercero.entidades_cliente = ['Autoriza Contacto Electronico|E001|A|M001|SI', 'Autoriza Contacto Electronico|E001|B|M001|SI'];
+        const lineas = documentos.terceroLineas(v, cfg);
+        const extra = lineas.filter((l) => l.slice(7, 11) === '0753' && l.slice(11, 13) === '08')
+            .map((l) => [campo(L.L753C, l, 'f753_id_grupo_entidad').trim(), campo(L.L753C, l, 'f753_id_atributo').trim(), campo(L.L753C, l, 'f753_id_maestro_detalle').trim()]);
+        assert.deepEqual(extra.slice(1),
+            [['AUTORIZA CONTACTO ELECTRONICO', 'A', 'SI'], ['AUTORIZA CONTACTO ELECTRONICO', 'B', 'SI']]);
+        assert.deepEqual(documentos.verificarLargos(lineas), []);
+    });
+
     test('tercero 0200/0201/0046/0047', async () => {
         const v = (await excelMl.leer(R0928))[0];
         const cfg = cfgBase();

@@ -103,6 +103,11 @@ const DEFINICIONES = [
     // Segmento del producto (plan S01 del ítem) -> división (D01) y segmento (D02) del cliente.
     ['tercero.division_por_segmento', ['AU01:50:52', 'CO01:50:52', 'MO01:70:71', 'NA01:70:71', 'BI01:80:80'], 'lista', 'División según los productos',
         'Segmento del producto en SIESA, división y segmento del cliente, como producto:división:segmento. AU01 Automóviles y CO01 Comercial diésel = Automotriz (50/52); MO01 Motos y NA01 Marine = Motos (70/71); BI01 Bicicletas = Bicicletas (80/80). Gana el grupo con más valor en la compra.', true],
+    // Registro 0753 subtipo 08: entidades dinámicas del cliente, además de las de
+    // facturación electrónica. Formato "grupo|entidad|atributo|maestro|valor"; sin maestro,
+    // el valor se envía como texto libre.
+    ['tercero.entidades_cliente', [], 'lista', 'Datos adicionales del cliente',
+        'Campos propios de SIESA que se llenan en el cliente nuevo, uno por línea, como grupo|entidad|atributo|maestro|valor. Los códigos los entrega el área de sistemas de SIESA.', true],
     // Registros 0046 / 0047: "clase:valor" o "clase:valor:llave", clase de 3 dígitos y valor de 2.
     // Impuestos: 001 = IVA, 002 = ICA, 003 = INC. Retenciones: 001 = RENTA, 002 = RIVA, 003 = R.ICA,
     // 004 = R.ICA.T, 021 = RHON, 022 = RCIM, 023 = RSER, 024 = RCOM, 025 = AUTRENTA,

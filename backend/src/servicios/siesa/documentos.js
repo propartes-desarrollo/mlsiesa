@@ -361,7 +361,19 @@ function entidadesFe(d, t) {
         { grupo: GRUPO_FE, entidad: 'EUNOECO031', atributo: 'co031_detalle_tributario2', maestro: 'MUNOECO035', valor: t[`fe_detalle2_${sufijo}`] },
     ];
     if (d.email) lista.push({ cliente: true, grupo: 'Datos Cliente', entidad: 'EUNOECO011', atributo: 'co011_correo_fe', texto: d.email });
+    lista.push(...entidadesCliente(t.entidades_cliente));
     return lista.filter((fe) => fe.texto || String(fe.valor || '').trim());
+}
+
+// Entidades dinámicas adicionales del cliente (0753, subtipo 08), tomadas del parámetro
+// como "grupo|entidad|atributo|maestro|valor". Los grupos y los valores llevan espacios y
+// puntos, por eso el separador es la barra. Sin maestro, el valor viaja como texto libre.
+function entidadesCliente(lista = []) {
+    return lista.map((s) => String(s).split('|').map((p) => p.trim()))
+        .filter(([grupo, entidad, atributo]) => grupo && entidad && atributo)
+        .map(([grupo, entidad, atributo, maestro = '', valor = '']) => (maestro
+            ? { cliente: true, grupo, entidad, atributo, maestro, valor }
+            : { cliente: true, grupo, entidad, atributo, texto: valor }));
 }
 
 // Cada registro debe medir exactamente lo que dice su layout: un desfase invalida todo.
@@ -374,6 +386,6 @@ function verificarLargos(lineas) {
 }
 
 module.exports = {
-    pedidoLineas, terceroLineas, lineasDetalle, datosTercero, verificarLargos, clasesTributarias, criteriosClasificacion, clasificacionCliente, barrioBogota,
+    pedidoLineas, terceroLineas, lineasDetalle, datosTercero, verificarLargos, clasesTributarias, criteriosClasificacion, entidadesCliente, clasificacionCliente, barrioBogota,
     NATURAL, JURIDICA, neto, referenciaMl, digitoVerificacion, partirNombre, notas, bodega, LOGISTICA, direccionSiesa, referenciaDireccion,
 };
