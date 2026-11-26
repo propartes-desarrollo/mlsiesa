@@ -26,12 +26,24 @@ const decodificar = (s) => s
 
 const campo = (html, id) => decodificar((html.match(new RegExp(`id="${FORM}:${id}"[^>]*>([^<]*)<`)) || [])[1] || '');
 
-// Interpreta la respuesta de la consulta. Empresa: razonSocial. Persona natural:
-// primerApellido, segundoApellido, primerNombre y otrosNombres.
+// El resultado viene en una tabla de pares etiqueta-valor. Los identificadores internos de
+// los cuatro campos del nombre no corresponden a su etiqueta ("Primer Apellido" se muestra
+// en el campo identificado como primerNombre), así que el valor se toma por la etiqueta.
+function porEtiqueta(html) {
+    const pares = new Map();
+    for (const m of html.matchAll(/<td[^>]*>([^<]*)<\/td>\s*<td[^>]*>\s*<span[^>]*>([^<]*)</g)) {
+        pares.set(decodificar(m[1]).toLowerCase(), decodificar(m[2]));
+    }
+    return (etiqueta) => pares.get(etiqueta) || '';
+}
+
+// Interpreta la respuesta de la consulta. Empresa: razón social. Persona natural:
+// primer y segundo apellido, primer nombre y otros nombres.
 function interpretar(html) {
-    const razon = campo(html, 'razonSocial');
+    const valor = porEtiqueta(html);
+    const razon = valor('razón social') || campo(html, 'razonSocial');
     if (razon) return { estado: 'con_rut', nombre: razon, partes: null, mensaje: '' };
-    const [n1, n2, a1, a2] = ['primerNombre', 'otrosNombres', 'primerApellido', 'segundoApellido'].map((id) => campo(html, id));
+    const [n1, n2, a1, a2] = ['primer nombre', 'otros nombres', 'primer apellido', 'segundo apellido'].map(valor);
     const persona = [n1, n2, a1, a2].filter(Boolean).join(' ');
     if (persona) {
         const partes = a1 ? { nombres: [n1, n2].filter(Boolean).join(' '), apellido1: a1, apellido2: a2 } : null;

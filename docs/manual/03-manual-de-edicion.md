@@ -94,7 +94,7 @@ Pruebas** con el script de la sección 13.
 | `servicios/siesa/layouts.js` | Estructura campo por campo de cada registro de SIESA. | 127 |
 | `servicios/siesa/plano.js` | Formato de cada campo (mayúsculas, ceros, decimales) y envoltura XML. | 106 |
 | `servicios/siesa/clienteSoap.js` | Comunicación con SIESA: importar (63) y consultas de tercero (110), ítem (128) y pedido (179). | 195 |
-| `servicios/dian.js` | Consulta del RUT en la DIAN y nombres y apellidos de la persona. | 87 |
+| `servicios/dian.js` | Consulta del RUT en la DIAN y nombres y apellidos de la persona. | 99 |
 | `servicios/reintentosDian.js` | Reintento automático de las ventas "Esperando DIAN". | 55 |
 | `servicios/envios.js` | Guardado y consulta de los envíos (historial). | 129 |
 | `servicios/parametros.js` | **Todos los valores de Configuración** con su valor original (15-131) y la conexión SIESA (148-159). | 183 |
@@ -724,8 +724,8 @@ recuerde que Pruebas se sobrescribe a las 19:00.
 
 | Qué | Archivo y líneas |
 |---|---|
-| Consulta a la página de la DIAN | `backend/src/servicios/dian.js:61-85` |
-| Cómo se lee la respuesta (empresa: razón social; persona: nombres y apellidos; sin RUT: "no es válido") | `dian.js:29-45` |
+| Consulta a la página de la DIAN | `backend/src/servicios/dian.js:73-97` |
+| Cómo se lee la respuesta (empresa: razón social; persona: nombres y apellidos; sin RUT: "no es válido") | `dian.js:29-57` |
 | Cuándo se consulta y qué se hace con la respuesta | `backend/src/servicios/procesoVentas.js:19-37` |
 | Reintento automático | `backend/src/servicios/reintentosDian.js` (revisa cada minuto: línea 19) |
 | Estado `espera_dian` en la base | `db/migraciones/0003_espera_dian.sql` |
@@ -737,14 +737,15 @@ no se pudo interpretar"* o *"La página de la DIAN cambió o está en mantenimie
 
 1. Si solo cambió la dirección: Configuración → Envío a SIESA → "Página de consulta del RUT en la DIAN".
 2. Si cambió el formulario: ajuste en `dian.js` el identificador del formulario (línea 17, `FORM`) y
-   los campos que se leen (líneas 31-33).
+   las etiquetas que se leen (línea 46). El valor se toma de la celda siguiente a su etiqueta, porque
+   el identificador interno de cada campo del nombre no corresponde a la etiqueta que lo acompaña.
 3. Agregue el caso a la prueba "respuesta de la DIAN" en `backend/pruebas/ventas.test.js`.
 
 ### 14.3 Cambiar el tiempo máximo de cada consulta a la DIAN
 
 | | |
 |---|---|
-| **Archivo** | `backend/src/servicios/dian.js`, línea 61. Buscar: `timeoutMs = 20000` (20 segundos). |
+| **Archivo** | `backend/src/servicios/dian.js`, línea 73. Buscar: `timeoutMs = 20000` (20 segundos). |
 
 ### 14.4 Validar también a extranjeros o empresas
 

@@ -559,13 +559,21 @@ test('persona natural con RUT: se registra con NIT (tipo N), sigue siendo person
 
     test('respuesta de la DIAN', () => {
         const F = 'vistaSelPublicacionesExterna:formSelPublicacionesExterna';
-        assert.deepEqual(dianReal.interpretar(`<td>Raz&oacute;n Social</td><td><span id="${F}:razonSocial">PEREZ  GOMEZ JUAN</span></td>`),
-            { estado: 'con_rut', nombre: 'PEREZ GOMEZ JUAN', partes: null, mensaje: '' });
+        // La DIAN muestra el valor en la celda siguiente a su etiqueta, con un identificador
+        // que no corresponde a esa etiqueta: "Primer Apellido" lleva el id primerNombre.
+        const fila = (etiqueta, id, v) => `<td class="fondoTituloLeftAjustado">${etiqueta}</td>`
+            + `<td class="tipoFilaNormalVerde"><span id="${F}:${id}">${v}</span></td>`;
+        assert.deepEqual(dianReal.interpretar(fila('Raz&oacute;n Social', 'razonSocial', 'DISTRIBUIDORA  EJEMPLO SAS')),
+            { estado: 'con_rut', nombre: 'DISTRIBUIDORA EJEMPLO SAS', partes: null, mensaje: '' });
         // Persona natural: nombres y apellidos por separado (datos ficticios).
-        const span = (id, v) => `<span id="${F}:${id}">${v}</span>`;
-        assert.deepEqual(dianReal.interpretar(span('primerApellido', 'PEREZ') + span('segundoApellido', 'GOMEZ') + span('primerNombre', 'JUAN') + span('otrosNombres', 'CARLOS')),
+        const natural = (a1, a2, n1, n2) => fila('Primer Apellido', 'primerNombre', a1)
+            + fila('Segundo Apellido', 'otrosNombres', a2)
+            + fila('Primer Nombre', 'primerApellido', n1)
+            + fila('Otros Nombres', 'segundoApellido', n2);
+        assert.deepEqual(dianReal.interpretar(natural('PEREZ', 'GOMEZ', 'JUAN', 'CARLOS')),
             { estado: 'con_rut', nombre: 'JUAN CARLOS PEREZ GOMEZ', partes: { nombres: 'JUAN CARLOS', apellido1: 'PEREZ', apellido2: 'GOMEZ' }, mensaje: '' });
-        assert.equal(dianReal.interpretar(span('primerApellido', 'PEREZ') + span('primerNombre', 'JUAN') + span('segundoApellido', '') + span('otrosNombres', '')).nombre, 'JUAN PEREZ');
+        assert.equal(dianReal.interpretar(natural('PEREZ', '', 'JUAN', '')).nombre, 'JUAN PEREZ');
+        assert.deepEqual(dianReal.interpretar(natural('PEREZ', '', 'JUAN', '')).partes, { nombres: 'JUAN', apellido1: 'PEREZ', apellido2: '' });
         assert.equal(dianReal.interpretar('Error NIT Inv&aacute;lido.El NIT 999000008 no es v&aacute;lido. Verifique que el NIT se encuentre registrado en el RUT.').estado, 'sin_rut');
         assert.equal(dianReal.interpretar('<html>En mantenimiento</html>').estado, 'desconocido');
     });
