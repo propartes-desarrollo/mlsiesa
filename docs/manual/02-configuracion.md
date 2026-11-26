@@ -95,7 +95,7 @@ busque en el archivo la **clave** del valor (por ejemplo `'pedido.co'`).
 
 | Nombre en pantalla | Clave | Valor original | Qué controla | Definido en | Actúa en |
 |---|---|---|---|---|---|
-| Estados que no se envían | `ml.estados_excluidos` | cancelada, devuelta, devolucion, reembolso, no concretada | Si el estado de la venta en ML **contiene** alguna de estas palabras, la venta queda bloqueada. No distingue mayúsculas ni tildes. | `parametros.js:129` | `rutas/ventasMl.js:64`, `servicios/excelMl.js:212-214` |
+| Estados que no se envían | `ml.estados_excluidos` | cancelada, devuelta, devolucion, reembolso, no concretada | Si el estado de la venta en ML **contiene** alguna de estas palabras, la venta queda bloqueada. No distingue mayúsculas ni tildes. | `parametros.js:131` | `rutas/ventasMl.js:64`, `servicios/excelMl.js:212-214` |
 
 > Este valor se aplica **al cargar** el Excel. Si lo cambia, vuelva a subir los archivos que quiera
 > reevaluar.
@@ -137,14 +137,14 @@ clientes. Cámbielos solo con indicación de sistemas.
 | Actualizar datos tributarios | `tercero.actualiza` | 1 | Si el dato ya existe, se actualiza. | `parametros.js:99` | `siesa/documentos.js:278`, `:286`, `:304` |
 | Clasificación del cliente | `tercero.criterios` | CCO:NO, CLM:01, CMV:N, COM:NO, D01:50, D02:52, NIC:NO, PCO:05, PRO:NO, RED:01, ZON:0207 | Un criterio por plan, como `plan:criterio`. D01 y D02 se reemplazan según los productos. | `parametros.js:101` | `siesa/documentos.js:322` |
 | División según los productos | `tercero.division_por_segmento` | AU01:50:52, CO01:50:52, MO01:70:71, NA01:70:71, BI01:80:80 | `segmento del producto:división:segmento del cliente`. Gana el grupo con más valor en la compra. | `parametros.js:104` | `siesa/documentos.js:324-338` |
-| Datos adicionales del cliente | `tercero.entidades_cliente` | (vacío) | Campos propios de SIESA que se llenan en el cliente nuevo, uno por línea, como `grupo \| entidad \| atributo \| maestro \| valor`. Sin maestro, el valor se envía como texto. Vacío = no se envía ninguno. | `parametros.js:109` | `siesa/documentos.js:364`, `:371-378` |
-| Impuestos persona natural | `tercero.impuestos_natural` | 001:01, 002:01, 003:01 | `clase:valor`. 001 IVA, 002 ICA, 003 INC; 01 = le aplica. | `parametros.js:115` | `siesa/documentos.js:298` |
-| Retenciones persona natural | `tercero.retenciones_natural` | 001:00 … 025:01, 030:00 | `clase:valor`. Solo AUTRENTA (025) como retenedor. | `parametros.js:117` | `siesa/documentos.js:299` |
-| Impuestos empresa | `tercero.impuestos_juridica` | 001:01, 002:01, 003:01 | Igual que persona natural. | `parametros.js:119` | `siesa/documentos.js:298` |
-| Retenciones empresa | `tercero.retenciones_juridica` | 001:00 … 025:01, 030:01 | AUTRENTA (025) y RETNEDOR (030) como retenedor. | `parametros.js:121` | `siesa/documentos.js:299` |
-| Validar bloqueo | `tercero.bloqueado` | 1 | En los clientes reales va en 1 aunque estén activos. | `parametros.js:124` | `siesa/documentos.js:266` |
-| Validar cupo | `tercero.bloqueo_cupo` | 1 | Igual. | `parametros.js:125` | `siesa/documentos.js:266` |
-| Validar mora | `tercero.bloqueo_mora` | 1 | Igual. | `parametros.js:126` | `siesa/documentos.js:267` |
+| Datos adicionales del cliente | `tercero.entidades_cliente` | Datos Cliente \| 120 \| A \| 120 \| S, Datos Cliente \| 120 \| B \| 120 \| S | Campos propios de SIESA que se llenan en el cliente nuevo, uno por línea, como `grupo \| entidad \| atributo \| maestro \| valor`. De fábrica, "Autoriza Contacto Electronico" (atributo A) y "Acepta Publicidad" (atributo B) del grupo Datos Cliente, ambos en Sí. Sin maestro, el valor se envía como texto. | `parametros.js:111` | `siesa/documentos.js:364`, `:371-378` |
+| Impuestos persona natural | `tercero.impuestos_natural` | 001:01, 002:01, 003:01 | `clase:valor`. 001 IVA, 002 ICA, 003 INC; 01 = le aplica. | `parametros.js:117` | `siesa/documentos.js:298` |
+| Retenciones persona natural | `tercero.retenciones_natural` | 001:00 … 025:01, 030:00 | `clase:valor`. Solo AUTRENTA (025) como retenedor. | `parametros.js:119` | `siesa/documentos.js:299` |
+| Impuestos empresa | `tercero.impuestos_juridica` | 001:01, 002:01, 003:01 | Igual que persona natural. | `parametros.js:121` | `siesa/documentos.js:298` |
+| Retenciones empresa | `tercero.retenciones_juridica` | 001:00 … 025:01, 030:01 | AUTRENTA (025) y RETNEDOR (030) como retenedor. | `parametros.js:123` | `siesa/documentos.js:299` |
+| Validar bloqueo | `tercero.bloqueado` | 1 | En los clientes reales va en 1 aunque estén activos. | `parametros.js:126` | `siesa/documentos.js:266` |
+| Validar cupo | `tercero.bloqueo_cupo` | 1 | Igual. | `parametros.js:127` | `siesa/documentos.js:266` |
+| Validar mora | `tercero.bloqueo_mora` | 1 | Igual. | `parametros.js:128` | `siesa/documentos.js:267` |
 
 #### Códigos de impuestos y retenciones (verificados en SIESA Pruebas, 2026-10-14)
 

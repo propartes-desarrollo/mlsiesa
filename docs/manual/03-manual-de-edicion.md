@@ -97,7 +97,7 @@ Pruebas** con el script de la sección 13.
 | `servicios/dian.js` | Consulta del RUT en la DIAN y nombres y apellidos de la persona. | 99 |
 | `servicios/reintentosDian.js` | Reintento automático de las ventas "Esperando DIAN". | 55 |
 | `servicios/envios.js` | Guardado y consulta de los envíos (historial). | 129 |
-| `servicios/parametros.js` | **Todos los valores de Configuración** con su valor original (15-131) y la conexión SIESA (148-159). | 183 |
+| `servicios/parametros.js` | **Todos los valores de Configuración** con su valor original (15-133) y la conexión SIESA (150-161). | 185 |
 | `servicios/dane.js` | Códigos DANE de departamentos y municipios. | 226 |
 | `servicios/datos/divipola.json` | Lista oficial de los 1.122 municipios. | - |
 | `servicios/municipios.js` | Municipios agregados desde la pantalla. | 15 |
@@ -586,7 +586,7 @@ Todo en `backend/src/servicios/siesa/documentos.js`.
 
 ### 10.1 Agregar un parámetro nuevo a la pantalla de Configuración
 
-1. Agregue una línea en `backend/src/servicios/parametros.js`, dentro de `DEFINICIONES` (líneas 15-131),
+1. Agregue una línea en `backend/src/servicios/parametros.js`, dentro de `DEFINICIONES` (líneas 15-133),
    en el grupo que corresponda:
 
    ```js

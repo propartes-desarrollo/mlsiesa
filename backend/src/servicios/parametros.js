@@ -105,9 +105,11 @@ const DEFINICIONES = [
         'Segmento del producto en SIESA, división y segmento del cliente, como producto:división:segmento. AU01 Automóviles y CO01 Comercial diésel = Automotriz (50/52); MO01 Motos y NA01 Marine = Motos (70/71); BI01 Bicicletas = Bicicletas (80/80). Gana el grupo con más valor en la compra.', true],
     // Registro 0753 subtipo 08: entidades dinámicas del cliente, además de las de
     // facturación electrónica. Formato "grupo|entidad|atributo|maestro|valor"; sin maestro,
-    // el valor se envía como texto libre.
-    ['tercero.entidades_cliente', [], 'lista', 'Datos adicionales del cliente',
-        'Campos propios de SIESA que se llenan en el cliente nuevo, uno por línea, como grupo|entidad|atributo|maestro|valor. Los códigos los entrega el área de sistemas de SIESA.', true],
+    // el valor se envía como texto libre. Los valores de fábrica son los dos campos del grupo
+    // "Autoriza Contacto Electronico" (entidad 120, atributos A y B), que se afirman con el
+    // valor S del maestro 120 (verificado en Pruebas, 2026-11-26).
+    ['tercero.entidades_cliente', ['Datos Cliente|120|A|120|S', 'Datos Cliente|120|B|120|S'], 'lista', 'Datos adicionales del cliente',
+        'Campos propios de SIESA que se llenan en el cliente nuevo, uno por línea, como grupo|entidad|atributo|maestro|valor. De fábrica autorizan el contacto electrónico y la publicidad.', true],
     // Registros 0046 / 0047: "clase:valor" o "clase:valor:llave", clase de 3 dígitos y valor de 2.
     // Impuestos: 001 = IVA, 002 = ICA, 003 = INC. Retenciones: 001 = RENTA, 002 = RIVA, 003 = R.ICA,
     // 004 = R.ICA.T, 021 = RHON, 022 = RCIM, 023 = RSER, 024 = RCOM, 025 = AUTRENTA,

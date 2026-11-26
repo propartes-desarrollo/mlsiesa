@@ -147,12 +147,14 @@ describe('documentos', () => {
     test('datos adicionales del cliente (0753)', async () => {
         const v = (await excelMl.leer(R0928))[0];
         const cfg = cfgBase();
-        cfg.tercero.entidades_cliente = ['Autoriza Contacto Electronico|E001|A|M001|SI', 'Autoriza Contacto Electronico|E001|B|M001|SI'];
         const lineas = documentos.terceroLineas(v, cfg);
         const extra = lineas.filter((l) => l.slice(7, 11) === '0753' && l.slice(11, 13) === '08')
-            .map((l) => [campo(L.L753C, l, 'f753_id_grupo_entidad').trim(), campo(L.L753C, l, 'f753_id_atributo').trim(), campo(L.L753C, l, 'f753_id_maestro_detalle').trim()]);
+            .map((l) => [campo(L.L753C, l, 'f753_id_grupo_entidad').trim(), campo(L.L753C, l, 'f753_id_entidad').trim(),
+                campo(L.L753C, l, 'f753_id_atributo').trim(), campo(L.L753C, l, 'f753_id_maestro').trim(),
+                campo(L.L753C, l, 'f753_id_maestro_detalle').trim()]);
+        // Autoriza contacto electrónico (A) y acepta publicidad (B), ambos en SI.
         assert.deepEqual(extra.slice(1),
-            [['AUTORIZA CONTACTO ELECTRONICO', 'A', 'SI'], ['AUTORIZA CONTACTO ELECTRONICO', 'B', 'SI']]);
+            [['DATOS CLIENTE', '120', 'A', '120', 'S'], ['DATOS CLIENTE', '120', 'B', '120', 'S']]);
         assert.deepEqual(documentos.verificarLargos(lineas), []);
     });
 
@@ -168,7 +170,7 @@ describe('documentos', () => {
         assert.equal(campo(L.L200, lineas[1], 'F015_DIRECCION1').trim(), 'CLL 11 1 21');
         assert.equal(campo(L.L200, lineas[1], 'F200_NOMBRES').trim(), 'CARLOS ANDRES');
         assert.deepEqual(lineas.map((l) => l.slice(7, 11)),
-            ['0000', '0200', '0201', ...Array(11).fill('0207'), '0753', '0753', '0753', '0753', '0046', '0046', '0046', ...Array(10).fill('0047'), '9999']);
+            ['0000', '0200', '0201', ...Array(11).fill('0207'), ...Array(6).fill('0753'), '0046', '0046', '0046', ...Array(10).fill('0047'), '9999']);
         // Facturación electrónica de persona natural (importa en Pruebas, 2026-10-06).
         const fe = lineas.filter((l) => l.slice(7, 11) === '0753');
         // El detalle tributario 2 va vacío por defecto: no se envía.
